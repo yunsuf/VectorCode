@@ -1,0 +1,23 @@
+# Kimi K2 Assistant – High-Level Flow
+
+```mermaid
+flowchart LR
+    subgraph VSCode
+        U[Developer in VS Code]
+        U -->|writes code / triggers command| Cline[Cline Extension]
+    end
+
+    Cline -->|API request| Proxy[Local / Proxy Router]
+    Proxy -->|HTTP| Kimi[Kimi K2 API]
+    Kimi -->|completion| Proxy
+    Proxy --> Cline
+    Cline -->|inline suggestion / chat| U
+
+    Cline -->|optional| Term[Integrated Terminal]
+    Term -->|stdout / exit code| Cline
+
+    Cline -->|file edits| FS[Workspace Files]
+    FS --> Cline
+```
+
+> This diagram shows the message flow between the developer, Cline, an optional local proxy (Claude Code Router or similar), and the remote Kimi K2 API. Terminal and file-system interactions are also captured.
