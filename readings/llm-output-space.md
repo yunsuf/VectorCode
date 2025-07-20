@@ -101,12 +101,3 @@ valid = lambda s: not parser.parse(s, start="statement").errors
 Even here, *soft* constraints (logit bias) can gently steer without hard rules.
 
 ---
-
-## 7 · Takeaways for Kimi K2 Projects
-
-1. **Use structured prompts first**—ask for JSON or YAML.  
-2. **Add regex/grammar constraints** for critical commands (`ExplainSelection`, `RefactorToTS`).  
-3. **Integrate Outlines, LMQL, or KTransformers’ constrained sampler** when running Kimi locally.  
-4. **Balance creativity vs correctness** by toggling constraints per command.
-
-> Constraining output is not a limitation—it’s the fastest route to *useful* and *trustworthy* AI.
